@@ -93,3 +93,86 @@ test('opens floating random Bible verse popup, prevents consecutive repeats, and
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
 });
+
+test('music player loads YouTube API without autoplay and supports play, pause, next, previous, and volume', async () => {
+  const mockPlayer = {
+    playVideo: jest.fn(),
+    pauseVideo: jest.fn(),
+    loadVideoById: jest.fn(),
+    cueVideoById: jest.fn(),
+    setVolume: jest.fn(),
+    mute: jest.fn(),
+    unMute: jest.fn(),
+    destroy: jest.fn(),
+    getVideoData: jest.fn(() => ({ title: 'Peaceful Melody' })),
+  };
+
+  let capturedOptions = null;
+  window.YT = {
+    PlayerState: {
+      ENDED: 0,
+      PLAYING: 1,
+      PAUSED: 2,
+      BUFFERING: 3,
+      CUED: 5,
+    },
+    Player: jest.fn((host, options) => {
+      capturedOptions = options;
+      setTimeout(() => {
+        options.events.onReady({ target: mockPlayer });
+      }, 0);
+      return mockPlayer;
+    }),
+  };
+
+  render(<App />);
+
+  // Open floating music player via music note button
+  const fab = screen.getByRole('button', { name: /Open music player/i });
+  fireEvent.click(fab);
+  expect(screen.getByRole('button', { name: /Close music player/i })).toBeInTheDocument();
+
+  // Wait for YouTube onReady
+  await screen.findByText(/Ready to play/i);
+  expect(capturedOptions.videoId).toBe('_n6dfB2Z-Ko');
+  expect(capturedOptions.playerVars.autoplay).toBe(0);
+  expect(mockPlayer.playVideo).not.toHaveBeenCalled();
+
+  // Play & Pause controls
+  fireEvent.click(screen.getByRole('button', { name: /Play music/i }));
+  expect(mockPlayer.playVideo).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole('button', { name: /Pause music/i })).toBeInTheDocument();
+
+  // Next Song while playing switches to IEua3sSp-Tc via loadVideoById
+  fireEvent.click(screen.getByRole('button', { name: /Next song/i }));
+  expect(mockPlayer.loadVideoById).toHaveBeenCalledWith('IEua3sSp-Tc');
+
+  // Previous Song wraps back to _n6dfB2Z-Ko
+  fireEvent.click(screen.getByRole('button', { name: /Previous song/i }));
+  expect(mockPlayer.loadVideoById).toHaveBeenCalledWith('_n6dfB2Z-Ko');
+
+  // Pause music
+  fireEvent.click(screen.getByRole('button', { name: /Pause music/i }));
+  expect(mockPlayer.pauseVideo).toHaveBeenCalledTimes(1);
+
+  // Next Song while paused cues instead of autoplaying
+  fireEvent.click(screen.getByRole('button', { name: /Next song/i }));
+  expect(mockPlayer.cueVideoById).toHaveBeenCalledWith('IEua3sSp-Tc');
+
+  // Volume & Mute controls
+  const volumeSlider = screen.getByRole('slider', { name: /Volume/i });
+  fireEvent.change(volumeSlider, { target: { value: '30' } });
+  expect(mockPlayer.setVolume).toHaveBeenCalledWith(30);
+
+  fireEvent.click(screen.getByRole('button', { name: /Mute music/i }));
+  expect(mockPlayer.mute).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole('button', { name: /Unmute music/i }));
+  expect(mockPlayer.unMute).toHaveBeenCalled();
+
+  // Theme switch and closing panel do not destroy player
+  fireEvent.click(screen.getAllByRole('button', { name: /Switch to Dark Mode/i })[0]);
+  fireEvent.click(screen.getByRole('button', { name: /Minimize music player/i }));
+  expect(mockPlayer.destroy).not.toHaveBeenCalled();
+
+  delete window.YT;
+});

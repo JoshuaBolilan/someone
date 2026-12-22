@@ -345,3 +345,18 @@ export const SURPRISE_MESSAGE = {
   verseRef: 'Psalm 121:7–8',
   verseText: '“The Lord will keep you from all harm, he will watch over your life; the Lord will watch over your coming and going both now and forevermore.”',
 };
+
+export const BACKGROUND_MUSIC_TRACKS = [
+  {
+    id: '_n6dfB2Z-Ko',
+    title: 'Song 1',
+    url: 'https://youtu.be/_n6dfB2Z-Ko',
+    embedUrl: 'https://www.youtube.com/embed/_n6dfB2Z-Ko',
+  },
+  {
+    id: 'IEua3sSp-Tc',
+    title: 'Song 2',
+    url: 'https://youtu.be/IEua3sSp-Tc',
+    embedUrl: 'https://www.youtube.com/embed/IEua3sSp-Tc',
+  },
+];

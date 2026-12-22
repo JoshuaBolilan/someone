@@ -137,6 +137,11 @@
   --fv-border: rgba(200, 150, 67, 0.58);
   --fv-sparkle: #c89643;
   --fv-shadow: 0 28px 70px rgba(96, 62, 34, 0.22), 0 0 42px rgba(216, 166, 76, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+
+  /* Floating background music player */
+  --music-panel-bg: linear-gradient(155deg, rgba(255, 252, 246, 0.92) 0%, rgba(253, 244, 234, 0.88) 100%);
+  --music-fab-bg: linear-gradient(145deg, rgba(255, 251, 243, 0.95) 0%, rgba(247, 230, 198, 0.92) 100%);
+  --music-track-bg: rgba(200, 150, 67, 0.14);
 }
 
 /* --------------------------------------------------------------------------
@@ -256,6 +261,11 @@
   --fv-border: rgba(224, 190, 122, 0.58);
   --fv-sparkle: #f3d58d;
   --fv-shadow: 0 30px 80px rgba(2, 5, 16, 0.68), 0 0 48px rgba(224, 190, 122, 0.22), 0 0 0 1px rgba(255, 238, 194, 0.14) inset;
+
+  /* Floating background music player */
+  --music-panel-bg: linear-gradient(155deg, rgba(18, 26, 52, 0.90) 0%, rgba(12, 18, 38, 0.86) 100%);
+  --music-fab-bg: linear-gradient(145deg, rgba(26, 36, 70, 0.95) 0%, rgba(18, 25, 50, 0.94) 100%);
+  --music-track-bg: rgba(224, 190, 122, 0.16);
 }
 
 /* Global smooth theme transitions */
@@ -270,6 +280,8 @@ body,
 .reminders-interactive,
 .reminder-reveal,
 .reminder-note-card,
+.music-panel,
+.music-fab,
 .surprise-card,
 .btn-primary,
 .btn-secondary,

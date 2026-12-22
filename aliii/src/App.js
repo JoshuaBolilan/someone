@@ -10,6 +10,7 @@ import MemoriesGallerySection from './components/MemoriesGallerySection';
 import LittleRemindersSection from './components/LittleRemindersSection';
 import FinalSurpriseSection from './components/FinalSurpriseSection';
 import Footer from './components/Footer';
+import MusicPlayer from './components/MusicPlayer';
 import './App.css';
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
           <FinalSurpriseSection />
         </main>
         <Footer />
+        <MusicPlayer />
       </div>
     </ThemeProvider>
   );
