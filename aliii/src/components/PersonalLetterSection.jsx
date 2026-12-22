@@ -12,7 +12,7 @@ function PersonalLetterSection() {
           <span className="section-eyebrow">
             <span aria-hidden="true">{isDark ? '✦' : '✿'}</span> A Note From the Heart
           </span>
-          <h2 className="section-title">A Personal Letter For You</h2>
+          <h2 className="section-title">My Letter For You</h2>
           <p className="section-subtitle">
             Take a quiet breath, slow down for a minute, and let these words meet you right where you are.
           </p>
@@ -26,7 +26,9 @@ function PersonalLetterSection() {
 
           <div className="letter-paper__body">
             {PERSONAL_LETTER.paragraphs.map((para, index) => (
-              <p key={index}>{para}</p>
+              <p key={index}>
+                {index === PERSONAL_LETTER.paragraphs.length - 1 ? <strong>{para}</strong> : para}
+              </p>
             ))}
           </div>
 

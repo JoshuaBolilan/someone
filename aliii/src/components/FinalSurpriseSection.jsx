@@ -62,7 +62,7 @@ function FinalSurpriseSection() {
               <span className="envelope-btn__flap" aria-hidden="true" />
               <span className="envelope-btn__seal" aria-hidden="true">♡</span>
               <span className="envelope-btn__title">Open Your Surprise</span>
-              <span className="envelope-btn__sub">Sealed with hope & prayers</span>
+              <span className="envelope-btn__sub">Sealed with hope & warmth</span>
             </button>
           ) : (
             <article className="surprise-card card">
@@ -72,7 +72,7 @@ function FinalSurpriseSection() {
 
               <blockquote className="surprise-card__verse">
                 <p>{SURPRISE_MESSAGE.verseText}</p>
-                <footer>— {SURPRISE_MESSAGE.verseRef}</footer>
+                <footer>, {SURPRISE_MESSAGE.verseRef}</footer>
               </blockquote>
 
               <div className="surprise-card__actions">

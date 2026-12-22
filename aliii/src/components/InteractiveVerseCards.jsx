@@ -36,7 +36,7 @@ function InteractiveVerseCards() {
           </span>
           <h2 className="section-title">Open a Promise for Today</h2>
           <p className="section-subtitle">
-            Tap any card to gently flip it open and reveal a Scripture reminder—your chosen theme stays with you.
+            Tap any card to gently flip it open and reveal a Scripture reminder, your chosen theme stays with you.
           </p>
 
           <div className="cards-toolbar">

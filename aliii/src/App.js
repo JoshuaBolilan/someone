@@ -7,7 +7,7 @@ import PersonalLetterSection from './components/PersonalLetterSection';
 import VerseGallerySection from './components/VerseGallerySection';
 import InteractiveVerseCards from './components/InteractiveVerseCards';
 import MemoriesGallerySection from './components/MemoriesGallerySection';
-import PrayerSection from './components/PrayerSection';
+import LittleRemindersSection from './components/LittleRemindersSection';
 import FinalSurpriseSection from './components/FinalSurpriseSection';
 import Footer from './components/Footer';
 import './App.css';
@@ -27,7 +27,7 @@ function App() {
           <VerseGallerySection />
           <InteractiveVerseCards />
           <MemoriesGallerySection />
-          <PrayerSection />
+          <LittleRemindersSection />
           <FinalSurpriseSection />
         </main>
         <Footer />

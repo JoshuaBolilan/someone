@@ -23,7 +23,7 @@ function HeroSection() {
 
         <blockquote className="hero-verse-card">
           <p className="hero-verse-card__text">{KEY_VERSE.text}</p>
-          <footer className="hero-verse-card__ref">— {KEY_VERSE.reference}</footer>
+          <footer className="hero-verse-card__ref">, {KEY_VERSE.reference}</footer>
         </blockquote>
 
         <p className="hero-section__subtitle">

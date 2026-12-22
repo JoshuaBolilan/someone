@@ -6,7 +6,7 @@ const NAV_LINKS = [
   { href: '#letter', label: 'Letter' },
   { href: '#verses', label: 'Verses' },
   { href: '#memories', label: 'Memories' },
-  { href: '#prayer', label: 'Prayer' },
+  { href: '#little-reminders', label: 'Little Reminders' },
   { href: '#surprise', label: 'Surprise' },
 ];
 
@@ -30,9 +30,9 @@ function Navbar() {
   return (
     <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="site-nav__inner">
-        <a href="#home" className="site-nav__brand" aria-label="Go to top — Jeremiah 29:11">
+        <a href="#home" className="site-nav__brand" aria-label="Go to top, Ali">
           <span className="site-nav__brand-mark" aria-hidden="true">♡</span>
-          <span className="site-nav__brand-text">For Ali</span>
+          <span className="site-nav__brand-text">Ali</span>
         </a>
 
         <nav className="site-nav__links" aria-label="Primary navigation">

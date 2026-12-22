@@ -1,14 +1,40 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import DynamicBackground from './DynamicBackground';
-import { BIBLE_VERSES, KEY_VERSE } from '../data/content';
+import FloatingVerseModal from './FloatingVerseModal';
+import { BIBLE_VERSES, FLOATING_VERSE_COLLECTION, KEY_VERSE } from '../data/content';
 import { useTheme } from '../context/ThemeContext';
 
 const CATEGORIES = ['All', 'Hope', 'Peace', 'Strength', 'Love'];
 
+function pickDifferentRandomIndex(currentIndex, length) {
+  if (length <= 1) return 0;
+  let next = Math.floor(Math.random() * length);
+  if (currentIndex !== null && next === currentIndex) {
+    next = (next + 1 + Math.floor(Math.random() * (length - 1))) % length;
+  }
+  return next;
+}
+
 function VerseGallerySection() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [copiedRef, setCopiedRef] = useState('');
+  const [floatingIndex, setFloatingIndex] = useState(null);
+  const [floatingKey, setFloatingKey] = useState(0);
   const { isDark } = useTheme();
+
+  const activeFloatingVerse =
+    floatingIndex !== null ? FLOATING_VERSE_COLLECTION[floatingIndex] : null;
+
+  const handleOpenFloatingVerse = useCallback(() => {
+    setFloatingIndex((prev) =>
+      pickDifferentRandomIndex(prev, FLOATING_VERSE_COLLECTION.length)
+    );
+    setFloatingKey((prev) => prev + 1);
+  }, []);
+
+  const handleCloseFloatingVerse = useCallback(() => {
+    setFloatingIndex(null);
+  }, []);
 
   const filteredVerses =
     activeCategory === 'All'
@@ -16,7 +42,7 @@ function VerseGallerySection() {
       : BIBLE_VERSES.filter((v) => v.category === activeCategory);
 
   const handleCopy = async (verse) => {
-    const content = `${verse.text} — ${verse.reference}`;
+    const content = `${verse.text}, ${verse.reference}`;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(content);
@@ -46,8 +72,17 @@ function VerseGallerySection() {
           </span>
           <h2 className="section-title">Words of Hope & Comfort</h2>
           <p className="section-subtitle">
-            Steady promises to hold onto—kept crystal clear in both sunrise light and quiet starlight.
+            Steady promises to hold onto, kept crystal clear in both sunrise light and quiet starlight.
           </p>
+          <div className="verse-cta-wrap">
+            <button
+              type="button"
+              className="btn-gold-glow"
+              onClick={handleOpenFloatingVerse}
+            >
+              A Verse for You <span aria-hidden="true">♡</span>
+            </button>
+          </div>
         </div>
 
         {/* Highlighted Centerpiece Card for Jeremiah 29:11 */}
@@ -97,11 +132,18 @@ function VerseGallerySection() {
               </div>
               <blockquote className="verse-card__text">{verse.text}</blockquote>
               <p className="verse-card__reflection">{verse.reflection}</p>
-              <footer className="verse-card__ref">— {verse.reference}</footer>
+              <footer className="verse-card__ref">, {verse.reference}</footer>
             </article>
           ))}
         </div>
       </div>
+
+      <FloatingVerseModal
+        verse={activeFloatingVerse}
+        verseKey={floatingKey}
+        onClose={handleCloseFloatingVerse}
+        onShowAnother={handleOpenFloatingVerse}
+      />
     </section>
   );
 }

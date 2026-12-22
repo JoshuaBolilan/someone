@@ -52,7 +52,7 @@ export const BIBLE_VERSES = [
   {
     reference: 'Proverbs 3:5–6',
     text: '“Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.”',
-    reflection: 'You don’t need all the answers tonight—just trust the One who guides every step.',
+    reflection: 'You don’t need all the answers tonight, just trust the One who guides every step.',
     category: 'Peace',
   },
   {
@@ -76,7 +76,7 @@ export const INTERACTIVE_CARDS = [
     icon: '☁️',
     reference: 'Exodus 33:14',
     verse: '“My Presence will go with you, and I will give you rest.”',
-    note: 'Rest isn’t giving up—it’s letting God carry what was never meant to be too heavy for you.',
+    note: 'Rest isn’t giving up, it’s letting God carry what was never meant to be too heavy for you.',
   },
   {
     id: 'tomorrow',
@@ -121,14 +121,15 @@ export const INTERACTIVE_CARDS = [
 ];
 
 export const PERSONAL_LETTER = {
-  salutation: 'Dearest Ali,',
+  salutation: 'Hello Ali,',
   paragraphs: [
-    'I made this little corner of the internet for you—a quiet place you can visit whenever you want to feel encouraged, whether you open it in the bright warmth of morning or under the peaceful stillness of night.',
-    'You bring so much light into the lives of people around you without even trying. In your smile, your warmth, and the gentle grace you carry, there is something truly special—something worth celebrating and reminding you of often.',
-    'Whenever life feels overwhelming or uncertain, I hope you remember Jeremiah 29:11. God is not finished writing your story. He knows every hope tucked inside your heart, every quiet prayer you’ve whispered, and every dream waiting for its sunrise.',
-    'Switch between the sunrise Light Mode and the starry Dark Mode whenever you like. May both remind you of the same unwavering truth: whether in golden daylight or beneath His calm night sky, God is with you, watching over you, and leading you somewhere beautiful.',
+    "Whenever life feels heavy and things don't go as planned, always remember na hindi mo kailangang harapin ang lahat nang mag-isa, I'm always here for u, ready to listen, understand, and remind u of how strong and special u are,",
+    "Hindi man palaging madali ang lahat, sana malaman mong may isang taong willing makinig sa'yo, samahan ka, at suportahan ka sa abot ng makakaya niya, u don't always have to be strong, and u don't have to pretend that u're okay when u're not,",
+    "Kaya kapag napagod ka, take ur time to rest, kapag nalungkot ka, it's okay to let ur feelings out, and whenever u need someone by ur side, remember na nandito lang ako, u don't have to go through everything alone,",
+    "Always keep ur faith in God, because He has beautiful plans for u, and while u're waiting for those plans to unfold, I hope u remember that u have someone here who genuinely wishes to see u happy,",
+    "I'm rooting for u, always, hindi mo man makita ang buong path ngayon, take it one step at a time, kasama mo ako, and I'll be here to cheer u on, 🤍",
   ],
-  closing: 'With warmth, gratitude, and prayers,',
+  closing: 'With warmth, gratitude, and love,',
   signature: 'Always rooting for you ♡',
 };
 
@@ -145,21 +146,202 @@ export const MEMORY_PHOTOS = [
   { id: 10, src: photo10, title: 'Pure Joy', caption: 'Laughter and light that stay unforgettable.' },
 ];
 
-export const PRAYER_TEXT = {
-  title: 'A Prayer Over Your Life',
-  lines: [
-    'Dear Heavenly Father,',
-    'Thank You for the precious gift of Ali’s life—for her heart, her laughter, and the kindness she brings into the world.',
-    'Watch over her steps in the bright mornings and hold her close through the quiet nights. When her heart feels heavy, wrap her in Your gentle peace. When the path ahead feels unclear, remind her that Your plans for her are good, filled with hope and a bright future.',
-    'Bless her with rest when she is weary, courage when she faces new seasons, and constant reminders of how deeply and endlessly she is loved by You.',
-    'In Jesus’ name, Amen.',
-  ],
-};
+export const PERSONAL_MESSAGES = [
+  'I hope you always remember how special you are.',
+  'You don’t have to be strong every single day.',
+  'Please be kind to yourself. You’re doing better than you think.',
+  'I hope life becomes gentler with you.',
+  'You deserve peace, happiness, and genuine love.',
+  'It’s okay to rest when things become overwhelming.',
+  'Even when I don’t know what to say, I want you to know that I care.',
+  'Never forget that you matter more than you realize.',
+  'Take your time. You don’t have to figure everything out today.',
+  'I hope you find a reason to smile, even on your hardest days.',
+  'You deserve the same kindness you give to others.',
+  'No matter how difficult today feels, this isn’t the end of your story.',
+];
+
+export const VERSE_REMINDERS = [
+  {
+    id: 'jeremiah-29-11',
+    reference: 'Jeremiah 29:11',
+    theme: 'Hope & God’s Plans',
+    verse:
+      '“For I know the plans I have for you,” declares the Lord, “plans to prosper you and not to harm you, plans to give you hope and a future.”',
+    reflection:
+      'Even when life doesn’t go as planned, remember that your story is still unfolding. Give yourself time, and trust that better days can come.',
+  },
+  {
+    id: 'isaiah-41-10',
+    reference: 'Isaiah 41:10',
+    theme: 'Strength in Hard Times',
+    verse:
+      '“So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you.”',
+    reflection:
+      'You don’t have to face every difficult moment feeling strong. Take things one day at a time, and remember that you are never truly alone.',
+  },
+  {
+    id: 'philippians-4-6-7',
+    reference: 'Philippians 4:6–7',
+    theme: 'Peace When Overwhelmed',
+    verse:
+      '“Do not be anxious about anything, but in every situation… present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds.”',
+    reflection:
+      'When your mind feels crowded with worries, pause and let yourself breathe. You don’t have to solve everything tonight, peace can meet you right where you are.',
+  },
+  {
+    id: 'proverbs-3-5-6',
+    reference: 'Proverbs 3:5–6',
+    theme: 'Trusting the Path',
+    verse:
+      '“Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.”',
+    reflection:
+      'Not knowing every next step is completely okay. Keep moving forward gently, clarity often shows up along the way, not all at once.',
+  },
+  {
+    id: 'matthew-11-28',
+    reference: 'Matthew 11:28',
+    theme: 'Rest When Tired',
+    verse:
+      '“Come to me, all you who are weary and burdened, and I will give you rest.”',
+    reflection:
+      'You deserve to rest, too. You don’t have to carry everything at once. It’s okay to pause and take care of yourself.',
+  },
+  {
+    id: 'psalm-46-1',
+    reference: 'Psalm 46:1',
+    theme: 'Strength & Comfort',
+    verse:
+      '“God is our refuge and strength, an ever-present help in trouble.”',
+    reflection:
+      'On days when everything feels too loud or too heavy, it’s okay to seek quiet comfort. You’re allowed to lean on safe spaces and gentle reminders.',
+  },
+  {
+    id: 'romans-8-28',
+    reference: 'Romans 8:28',
+    theme: 'Hope in Uncertainty',
+    verse:
+      '“And we know that in all things God works for the good of those who love him, who have been called according to his purpose.”',
+    reflection:
+      'Even the chapters that don’t make sense right now can eventually lead somewhere meaningful. Hold on to hope, good things are still ahead for you.',
+  },
+];
+
+export const FLOATING_VERSE_COLLECTION = [
+  {
+    id: 'fv-jeremiah-29-11',
+    category: 'God’s Plans',
+    reference: 'Jeremiah 29:11',
+    verse:
+      '“For I know the plans I have for you,” declares the Lord, “plans to prosper you and not to harm you, plans to give you hope and a future.”',
+    message:
+      'Even when today feels uncertain, your story is still unfolding into something good. Give yourself grace and trust that brighter days are waiting ahead.',
+  },
+  {
+    id: 'fv-isaiah-41-10',
+    category: 'Strength',
+    reference: 'Isaiah 41:10',
+    verse:
+      '“So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you.”',
+    message:
+      'You don’t have to carry everything on your own or pretend to be fearless. Take one gentle step at a time, strength is right beside you.',
+  },
+  {
+    id: 'fv-psalm-46-1',
+    category: 'Strength',
+    reference: 'Psalm 46:1',
+    verse:
+      '“God is our refuge and strength, an ever-present help in trouble.”',
+    message:
+      'On days that feel heavy or exhausting, it’s okay to slow down and lean on peace. You never have to weather hard moments alone.',
+  },
+  {
+    id: 'fv-proverbs-3-5-6',
+    category: 'Faith',
+    reference: 'Proverbs 3:5–6',
+    verse:
+      '“Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.”',
+    message:
+      'You don’t need every answer figured out right now. Keep walking with a quiet heart, direction often unfolds one small step at a time.',
+  },
+  {
+    id: 'fv-philippians-4-6-7',
+    category: 'Peace',
+    reference: 'Philippians 4:6–7',
+    verse:
+      '“Do not be anxious about anything, but in every situation… present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds.”',
+    message:
+      'When your thoughts feel loud or overwhelming, take a slow breath and let go of what you can’t control tonight. Peace is allowed to find you right here.',
+  },
+  {
+    id: 'fv-zephaniah-3-17',
+    category: 'Love',
+    reference: 'Zephaniah 3:17',
+    verse:
+      '“The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing.”',
+    message:
+      'Please never forget how deeply loved and valued you are, just as you are. You don’t have to earn kindness or belonging.',
+  },
+  {
+    id: 'fv-matthew-11-28',
+    category: 'Peace',
+    reference: 'Matthew 11:28',
+    verse:
+      '“Come to me, all you who are weary and burdened, and I will give you rest.”',
+    message:
+      'Rest is not falling behind. When life asks too much, give yourself permission to pause, breathe, and be gentle with your heart.',
+  },
+  {
+    id: 'fv-romans-8-28',
+    category: 'Hope',
+    reference: 'Romans 8:28',
+    verse:
+      '“And we know that in all things God works for the good of those who love him, who have been called according to his purpose.”',
+    message:
+      'Even the pieces that don’t make sense today can come together in ways you haven’t seen yet. Keep holding onto hope.',
+  },
+  {
+    id: 'fv-1-corinthians-13-4-7',
+    category: 'Love',
+    reference: '1 Corinthians 13:4, 7',
+    verse:
+      '“Love is patient, love is kind… It always protects, always trusts, always hopes, always perseveres.”',
+    message:
+      'You deserve the same soft patience, kindness, and steady love that you give so freely to everyone around you.',
+  },
+  {
+    id: 'fv-hebrews-11-1',
+    category: 'Faith',
+    reference: 'Hebrews 11:1',
+    verse:
+      '“Now faith is confidence in what we hope for and assurance about what we do not see.”',
+    message:
+      'Even a tiny spark of hope on a dark night matters. Trust that good things can still grow quietly before you see them.',
+  },
+  {
+    id: 'fv-lamentations-3-22-23',
+    category: 'Hope',
+    reference: 'Lamentations 3:22–23',
+    verse:
+      '“Because of the Lord’s great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.”',
+    message:
+      'If today felt hard, tomorrow brings a completely fresh start. You are allowed to begin again gently with every sunrise.',
+  },
+  {
+    id: 'fv-psalm-139-14',
+    category: 'Love',
+    reference: 'Psalm 139:14',
+    verse:
+      '“I praise you because I am fearfully and wonderfully made; your works are wonderful.”',
+    message:
+      'Your heart, your smile, and the warmth you bring into the world are truly rare. Be kind to yourself and remember how special you are.',
+  },
+];
 
 export const SURPRISE_MESSAGE = {
   badge: 'A Little Keepsake For You',
   title: 'God Is Writing Something Beautiful',
-  body: 'If you ever forget how deeply you are cherished—come back here. Tap the sun when you need hope for the day, or the moon when you need peace for the night. No matter what season you find yourself in, His light is guiding you, His love surrounds you, and His promises never fail.',
+  body: 'If you ever forget how deeply you are cherished, come back here. Tap the sun when you need hope for the day, or the moon when you need peace for the night. No matter what season you find yourself in, His light is guiding you, His love surrounds you, and His promises never fail.',
   verseRef: 'Psalm 121:7–8',
-  verseText: '“The Lord will keep you from all harm—he will watch over your life; the Lord will watch over your coming and going both now and forevermore.”',
+  verseText: '“The Lord will keep you from all harm, he will watch over your life; the Lord will watch over your coming and going both now and forevermore.”',
 };
